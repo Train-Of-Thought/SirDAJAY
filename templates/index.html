@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Home | Online Hardware Store{% endblock %}
+{% block content %}
+<section class="greeting">
+    <p>Welcome to our hardware store! Explore our quality tools below and find exactly what you need.</p>
+</section>
+
+<section class="featured">
+    <h2>Featured Products</h2>
+    <div class="product-grid">
+        {% for product in products %}
+        <article class="product-card">
+            <img src="{{ url_for('static', filename='images/' + product.image) }}" alt="{{ product.name }}" class="product-image">
+            <h3 class="product-name">{{ product.name }}</h3>
+            <p class="price">${{ product.price }}</p>
+            <form action="{{ url_for('product', product_name=product.name|lower) }}" method="get">
+                <button class="btn">View Details</button>
+            </form>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

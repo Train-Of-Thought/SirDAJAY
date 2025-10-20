@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>{% block title %}Online Hardware Store{% endblock %}</title>
+	<link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+	<div class="page-container">
+		<header>
+			<div class="container">
+				<h1>Online Hardware Store</h1>
+				<nav>
+					<a href="{{ url_for('home') }}" class="{% if request.path == '/' %}active{% endif %}">Home</a>
+					<a href="{{ url_for('cart') }}" class="{% if '/cart' in request.path %}active{% endif %}">Cart</a>
+					<a href="#">Contact</a>
+
+					{% if g.user %}
+						<span>Welcome, {{ g.user.username }}!</span>
+						<a href="{{ url_for('logout') }}">Logout</a>
+					{% else %}
+						<a href="{{ url_for('login') }}">Login</a>
+						<a href="{{ url_for('register') }}">Register</a>
+					{% endif %}
+				</nav>
+			</div>
+		</header>
+
+		<main class="main container">
+			{% block content %}{% endblock %}
+		</main>
+
+		<footer>
+			<p>&copy; 2025 Online Hardware Store. All rights reserved.</p>
+		</footer>
+	</div>
+</body>
+</html>
